@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>Smart Task Analyzer</h1>
+
+        <div class="layout">
+
+            <!-- LEFT SIDE -->
+            <div class="left-panel">
+                <h2>Task Input (JSON)</h2>
+
+                <textarea id="tasks-input" rows="18">{
+  "tasks": [
+    {
+      "title": "Finish Assignment",
+      "due_date": "2025-12-01",
+      "importance": 8,
+      "estimated_hours": 3,
+      "dependencies": []
+    }
+  ]
+}</textarea>
+
+                <!-- Sorting Strategy -->
+                <label for="strategy">Sorting Strategy:</label>
+                <select id="strategy">
+                    <option value="default">Default (Highest Score)</option>
+                    <option value="fastest">Fastest Wins</option>
+                    <option value="deadline">Deadline Driven</option>
+                </select>
+
+                <div class="controls">
+                    <button id="analyze-btn">Analyze</button>
+                    <button id="suggest-btn">Suggest Top 3</button>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-panel">
+                <h2>Results</h2>
+                <div id="results"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
